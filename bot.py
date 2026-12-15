@@ -18,6 +18,9 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 ALLOWED_USER_ID = int(os.getenv("TELEGRAM_CHAT_ID", "0"))
 
+# Gemini model નું નામ અહીં એક જ જગ્યાએ બદલવાનું છે
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
 client = genai.Client(api_key=GEMINI_KEY)
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -178,7 +181,7 @@ async def scan_market(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
     try:
-        res = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        res = client.models.generate_content(model=MODEL_NAME, contents=prompt)
         await send_safe_message(update.message, res.text)
     except Exception as e:
         await update.message.reply_text(f"⚠️ Gemini Error: {str(e)}")
@@ -217,7 +220,7 @@ async def run_stage2(chat_target, symbol: str):
 
     try:
         res = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model=MODEL_NAME,
             contents=[types.Part.from_bytes(data=chart_bytes, mime_type="image/png"), prompt]
         )
         await send_safe_message(chat_target, res.text)
@@ -256,7 +259,7 @@ async def photo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     try:
         res = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model=MODEL_NAME,
             contents=[types.Part.from_bytes(data=bytes(img_bytes), mime_type="image/jpeg"), prompt]
         )
         await send_safe_message(update.message, res.text)
