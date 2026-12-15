@@ -1,8 +1,8 @@
 python-telegram-bot==21.6
 google-genai>=1.0.0
-yfinance==0.2.48
-ccxt==4.4.25
-pandas==2.2.3
-mplfinance==0.12.10b0
-smartmoneyconcepts==0.0.26
-requests==2.32.3
+yfinance
+pandas
+numpy<2
+mplfinance
+smartmoneyconcepts
+requests
