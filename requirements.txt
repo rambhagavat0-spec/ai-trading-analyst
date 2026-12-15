@@ -6,3 +6,4 @@ numpy<2
 mplfinance
 smartmoneyconcepts
 requests
+six
