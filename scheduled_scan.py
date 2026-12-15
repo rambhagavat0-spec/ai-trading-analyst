@@ -1,6 +1,6 @@
 import os
 import requests
-from bot import ASSETS, get_ist_time, get_high_impact_news, MASTER_PROMPT, client
+from bot import ASSETS, MODEL_NAME, get_ist_time, get_high_impact_news, MASTER_PROMPT, client
 import yfinance as yf
 import pandas as pd
 
@@ -29,7 +29,7 @@ prompt = (
     "Execute ONLY STAGE 1 (Global Market Scan) in Gujarati for Day/Swing Trading and STOP."
 )
 
-res = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+res = client.models.generate_content(model=MODEL_NAME, contents=prompt)
 text = f"⏰ AUTO SCHEDULED SCAN ({get_ist_time()})\n\n" + res.text
 
 for i in range(0, len(text), 4000):
